@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+.vercel
+*.log
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+output/
+output/playwright/
+graphify-out/
+.graphify_python
+*.local

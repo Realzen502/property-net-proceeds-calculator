@@ -1,0 +1,11 @@
+{
+  "name": "property-net-proceeds-calculator",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Estimate a Canadian seller's net proceeds after selling a property.",
+  "scripts": {
+    "test": "node tests/calculator.test.js",
+    "start": "python3 -m http.server 4173",
+    "dev": "python3 -m http.server 4173"
+  }
+}

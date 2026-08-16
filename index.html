@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Property Net Proceeds Calculator</title>
+    <meta
+      name="description"
+      content="Estimate how much money a seller may receive after selling a Canadian property, after mortgage, commission, GST, and closing costs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Canadian seller worksheet</p>
+          <h1>Property Net Proceeds Calculator</h1>
+          <p class="lede">
+            Estimate how much you may receive after selling, once the mortgage,
+            commission, GST, and closing costs are deducted.
+          </p>
+        </div>
+        <div class="stamp">CAD estimate</div>
+      </header>
+
+      <div class="layout">
+        <section class="panel form-panel" aria-labelledby="inputs-title">
+          <h2 id="inputs-title" class="visually-hidden">Calculator inputs</h2>
+
+          <form id="calculator-form" novalidate>
+            <fieldset class="group" id="property-details">
+              <legend>Property Details</legend>
+              <div class="field">
+                <label for="sale-price">
+                  Property Sale Price
+                  <span class="hint">The agreed or expected sale price, in Canadian dollars.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="sale-price"
+                    name="salePrice"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="1,000,000"
+                  />
+                </div>
+                <p class="field-error" id="sale-price-error" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="group" id="mortgage">
+              <legend>Mortgage</legend>
+              <div class="field">
+                <label for="mortgage-balance">
+                  Outstanding Mortgage Balance
+                  <span class="hint">Leave blank if the property is mortgage-free.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="mortgage-balance"
+                    name="mortgageBalance"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="500,000"
+                  />
+                </div>
+                <p class="field-error" id="mortgage-balance-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="mortgage-penalty">
+                  Mortgage Penalty
+                  <span class="hint">Early payout, discharge, or break fee if applicable.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="mortgage-penalty"
+                    name="mortgagePenalty"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="5,000"
+                  />
+                </div>
+                <p class="field-error" id="mortgage-penalty-error" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="group" id="commission">
+              <legend>Real Estate Commission</legend>
+              <p class="group-copy">
+                Commission is calculated in two portions: one rate on the first
+                $100,000 of the sale price, and a second rate on the remaining
+                balance. GST is then added on the total commission.
+              </p>
+              <div class="field">
+                <label for="first-rate">
+                  Commission % on First $100,000
+                  <span class="hint">Applied to the lesser of the sale price or $100,000.</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="first-rate"
+                    name="firstRate"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    value="7"
+                    placeholder="7"
+                  />
+                  <span class="suffix" aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="first-rate-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="balance-rate">
+                  Commission % on Balance
+                  <span class="hint">Applied to everything above $100,000.</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="balance-rate"
+                    name="balanceRate"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    value="2.5"
+                    placeholder="2.5"
+                  />
+                  <span class="suffix" aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="balance-rate-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="gst-rate">
+                  GST % on Commission
+                  <span class="hint">GST is calculated on the total real estate commission.</span>
+                </label>
+                <div class="input-wrap">
+                  <input
+                    id="gst-rate"
+                    name="gstRate"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    value="5"
+                    placeholder="5"
+                  />
+                  <span class="suffix" aria-hidden="true">%</span>
+                </div>
+                <p class="field-error" id="gst-rate-error" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="group" id="selling-costs">
+              <legend>Other Selling Costs</legend>
+              <div class="field">
+                <label for="legal-fees">
+                  Legal / Notary Fees
+                  <span class="hint">Lawyer or notary fees to complete the sale.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="legal-fees"
+                    name="legalFees"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="2,000"
+                  />
+                </div>
+                <p class="field-error" id="legal-fees-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="property-tax">
+                  Property Tax Adjustment
+                  <span class="hint">Seller's share of unpaid or prepaid property tax at closing.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="property-tax"
+                    name="propertyTaxAdjustment"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="1,000"
+                  />
+                </div>
+                <p class="field-error" id="property-tax-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="other-expenses">
+                  Other Selling Expenses
+                  <span class="hint">Staging, inspection, discharge fees, or other sale costs.</span>
+                </label>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input
+                    id="other-expenses"
+                    name="otherSellingExpenses"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="500"
+                  />
+                </div>
+                <p class="field-error" id="other-expenses-error" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <div class="actions">
+              <button class="primary" type="submit">Calculate</button>
+              <button class="secondary" id="reset-button" type="button">Reset</button>
+            </div>
+          </form>
+
+          <div id="error-box" class="error-box" hidden role="alert"></div>
+        </section>
+
+        <section class="panel results-panel" id="results-panel" aria-live="polite">
+          <div id="results" hidden>
+            <article class="result-hero" id="result-hero">
+              <p class="result-kicker">Estimated Net Proceeds</p>
+              <p class="result-amount" id="result-net"></p>
+              <p class="result-formula" id="net-formula"></p>
+            </article>
+
+            <div id="mortgage-warning" class="notice" hidden>
+              The mortgage balance is greater than the sale price. Estimated net
+              proceeds may be negative.
+            </div>
+
+            <dl class="statement">
+              <div class="row">
+                <dt>Sale Price</dt>
+                <dd id="result-sale-price"></dd>
+              </div>
+            </dl>
+
+            <p class="less-label">Less</p>
+            <dl class="statement">
+              <div class="row">
+                <dt>Mortgage Balance</dt>
+                <dd id="result-mortgage"></dd>
+              </div>
+              <div class="row">
+                <dt>
+                  Real Estate Commission
+                  <span class="detail" id="commission-detail"></span>
+                </dt>
+                <dd id="result-commission"></dd>
+              </div>
+              <div class="row">
+                <dt>
+                  GST on Commission
+                  <span class="detail" id="gst-detail"></span>
+                </dt>
+                <dd id="result-gst"></dd>
+              </div>
+              <div class="row">
+                <dt>Legal / Notary Fees</dt>
+                <dd id="result-legal"></dd>
+              </div>
+              <div class="row">
+                <dt>Mortgage Penalty</dt>
+                <dd id="result-penalty"></dd>
+              </div>
+              <div class="row">
+                <dt>Property Tax Adjustment</dt>
+                <dd id="result-tax"></dd>
+              </div>
+              <div class="row">
+                <dt>Other Selling Expenses</dt>
+                <dd id="result-other"></dd>
+              </div>
+            </dl>
+
+            <dl class="statement totals">
+              <div class="row">
+                <dt>
+                  Equity Before Selling Costs
+                  <span class="detail">Sale Price − Mortgage Balance</span>
+                </dt>
+                <dd id="result-equity"></dd>
+              </div>
+              <div class="row">
+                <dt>
+                  Total Selling Costs
+                  <span class="detail">Commission + GST + legal fees + penalty + tax + other</span>
+                </dt>
+                <dd id="result-selling-costs"></dd>
+              </div>
+            </dl>
+
+            <p class="note">
+              This calculator provides an estimate only and does not constitute
+              legal, tax, accounting, lending, or real estate advice. Actual
+              closing adjustments and costs may differ.
+            </p>
+          </div>
+          <div class="placeholder" id="placeholder">
+            <p class="kicker">Estimated Net Proceeds</p>
+            <p>
+              Enter the sale price, mortgage, commission rates, and selling
+              costs, then calculate to see the estimated amount you may receive.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="mobile-summary" id="mobile-summary" hidden>
+      <span>Estimated net proceeds</span>
+      <strong id="mobile-net"></strong>
+    </div>
+
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
