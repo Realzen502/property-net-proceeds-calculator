@@ -1,0 +1,9 @@
+graphify-out
+.DS_Store
+.env
+.env.*
+*.log
+.git
+.vercel
+node_modules
+output
